@@ -8,10 +8,17 @@ on:
     branches:
       - main             # Runs when you push to main branch
 
+permissions:
+  contents: write
+  pages: write
+
 jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
       - name: Generate GitHub Contribution Grid Snake Animation
         uses: Platane/snk@v3
         with:
